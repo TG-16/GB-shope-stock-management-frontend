@@ -21,7 +21,10 @@ export async function apiFetch(endpoint, options = {}) {
   if (response.status === 401) {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = '/login';
+    // Trigger React-aware logout so ProtectedRoute redirects to /login
+    if (typeof window.__authLogout === 'function') {
+      window.__authLogout();
+    }
     throw new Error('Session expired. Please login again.');
   }
 
