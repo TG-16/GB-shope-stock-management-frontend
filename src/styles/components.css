@@ -799,6 +799,9 @@
   font-weight: var(--font-weight-medium);
   color: var(--color-text-secondary);
   text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
   border-radius: var(--radius-md);
   transition: all var(--transition-fast);
   white-space: nowrap;

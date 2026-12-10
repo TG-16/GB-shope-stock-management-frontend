@@ -64,6 +64,15 @@ export default function DashboardPage() {
       count: stats.pendingPurchases
     });
   }
+  if (stats?.pendingProductRequests > 0) {
+    alerts.push({
+      label: `${stats.pendingProductRequests} pending new product request${stats.pendingProductRequests > 1 ? 's' : ''}`,
+      action: () => navigate('/purchases/review'),
+      icon: Package,
+      color: 'var(--color-warning)',
+      count: stats.pendingProductRequests
+    });
+  }
   if (stats?.pendingCreditPayments > 0) {
     alerts.push({
       label: `${stats.pendingCreditPayments} pending credit payment${stats.pendingCreditPayments > 1 ? 's' : ''}`,
